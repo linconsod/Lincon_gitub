@@ -1,0 +1,18 @@
+#include <stdio.h>
+
+struct Student {
+    char name[50];
+    int marks;
+};
+
+int main() {
+    int n, topIdx = 0;
+    scanf("%d", &n);
+    struct Student s[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%49s %d", s[i].name, &s[i].marks);
+        if (s[i].marks > s[topIdx].marks) topIdx = i;
+    }
+    printf("%s %d\n", s[topIdx].name, s[topIdx].marks);
+    return 0;
+}
