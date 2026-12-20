@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char line[150];
+    int i, vowels = 0, consonants = 0;
+    printf("Enter a line of string: ");
+    fgets(line, sizeof(line), stdin);
+    for (i = 0; line[i] != '\0'; i++) {
+        char c = tolower(line[i]);
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            vowels++;
+        } else if (c >= 'a' && c <= 'z') {
+            consonants++;
+        }
+    }
+    printf("Vowels: %d\n", vowels);
+    printf("Consonants: %d\n", consonants);
+    return 0;
+}
