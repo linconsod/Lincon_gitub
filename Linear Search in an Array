@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, target, found = 0;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    printf("Enter value to search: ");
+    scanf("%d", &target);
+    for (i = 0; i < n; i++) {
+        if (arr[i] == target) {
+            printf("%d found at index %d.\n", target, i);
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        printf("%d is not present in the array.\n", target);
+    }
+    return 0;
+}
