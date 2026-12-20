@@ -1,0 +1,23 @@
+#include <stdio.h>
+#define MAX 100
+
+int queue[MAX];
+int front = 0, rear = -1;
+
+void enqueue(int x) {
+    if (rear < MAX - 1) queue[++rear] = x;
+}
+
+int dequeue() {
+    if (front <= rear) return queue[front++];
+    return -1;
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    printf("%d\n", dequeue());
+    printf("%d\n", dequeue());
+    return 0;
+}
